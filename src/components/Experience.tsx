@@ -6,7 +6,7 @@ export default function Experience() {
       <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <div>
           <p className="font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-cyan-300">/experience</p>
-          <h2 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Where I've applied it.</h2>
+          <h2 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Where I&apos;ve applied it.</h2>
           <p className="mt-5 max-w-md text-base leading-7 text-zinc-500 sm:text-lg sm:leading-8">
             Engineering work where the systems on this site met real teams, constraints, and delivery.
           </p>

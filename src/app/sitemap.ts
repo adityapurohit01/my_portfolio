@@ -2,9 +2,7 @@ import type { MetadataRoute } from "next";
 import { projects } from "@/data/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
-  if (!base) return [];
-
+  const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://adityapurohit.vercel.app").replace(/\/$/, "");
   const now = new Date();
 
   return [

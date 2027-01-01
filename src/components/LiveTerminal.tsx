@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMotionPreference } from "@/components/MotionContext";
 
 const lines = [
   "$ ai-builder run --task \"add retry handling\"",
@@ -16,14 +17,16 @@ const lines = [
 ];
 
 export default function LiveTerminal() {
-  const [visible, setVisible] = useState(2);
+  const [visible, setVisible] = useState(4);
+  const { isMotionPaused } = useMotionPreference();
 
   useEffect(() => {
+    if (isMotionPaused) return;
     const timer = window.setInterval(() => {
       setVisible((value) => (value >= lines.length ? 2 : value + 1));
     }, 800);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [isMotionPaused]);
 
   return (
     <div className="rounded-2xl border border-white/10 bg-[#070709] shadow-2xl shadow-black/30">

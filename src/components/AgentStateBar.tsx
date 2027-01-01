@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMotionPreference } from "@/components/MotionContext";
 
 const states = ["IDLE", "PLANNING", "APPROVAL", "CODING", "VERIFYING", "ITERATING"];
 
 export default function AgentStateBar() {
   const [index, setIndex] = useState(1);
+  const { isMotionPaused } = useMotionPreference();
 
   useEffect(() => {
+    if (isMotionPaused) return;
     const timer = window.setInterval(() => {
       setIndex((value) => (value + 1) % states.length);
     }, 1500);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [isMotionPaused]);
 
   return (
     <div className="rounded-xl border border-white/10 bg-[#08080a] p-4">
